@@ -1,6 +1,11 @@
-from sentence_transformers import SentenceTransformer
-import numpy as np
-import faiss
+try:
+    from sentence_transformers import SentenceTransformer
+    import numpy as np
+    import faiss
+except ImportError:
+    SentenceTransformer = None
+    faiss = None
+    import numpy as np
 from documents.models import Document, ExtractedText
 import logging
 import traceback
